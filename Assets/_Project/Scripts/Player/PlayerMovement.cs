@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-
+using SnakeRunClone.Core;
 namespace SnakeRunClone.Player
 {
     /// <summary>
@@ -35,6 +35,9 @@ namespace SnakeRunClone.Player
 
         private void Update()
         {
+            if (GameManager.Instance != null && GameManager.Instance.State != GameState.Playing)
+                return;
+                
             ReadInput();
             MoveForward();
             MoveTowardsLane();

@@ -20,7 +20,7 @@ namespace SnakeRunClone.Player
 
         [Header("Spacing")]
         [SerializeField] private float segmentSpacing = 0.5f;
-        [SerializeField] private float samplesPerUnit = 20f;
+        [SerializeField] private float samplesPerUnit = 30f;
 
         private readonly List<Transform> _segments = new List<Transform>();
         private readonly List<Vector3> _history = new List<Vector3>();
@@ -98,17 +98,5 @@ namespace SnakeRunClone.Player
         }
 
         public int SegmentCount => _segments.Count;
-
-        #if UNITY_EDITOR
-        private void Update()
-        {
-            // TEMP: press G to test growth until the coin system is rebuilt in Phase 3.
-            if (UnityEngine.InputSystem.Keyboard.current != null &&
-                UnityEngine.InputSystem.Keyboard.current.gKey.wasPressedThisFrame)
-            {
-                Grow();
-            }
-        }
-        #endif
     }
 }
